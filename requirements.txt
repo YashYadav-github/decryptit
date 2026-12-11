@@ -1,0 +1,2 @@
+numpy
+yt-dlp[default]
