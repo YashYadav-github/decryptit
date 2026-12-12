@@ -13,4 +13,9 @@ progress, video { display: block; width: 100%; }
 progress { accent-color: #bfff00; }
 #status { overflow-wrap: anywhere; }
 #status[data-error] { color: #ff7474; }
+#video-box { position: relative; }
+#video-cover { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; padding: 0; border: 0; background: #000; color: #fff; font: bold clamp(3rem, 12vw, 7rem) monospace; }
+#video-cover:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+dialog { max-width: min(24rem, calc(100vw - 4rem)); background: #080808; color: #bfff00; border: 2px solid #bfff00; }
+.dialog-actions { display: flex; justify-content: flex-end; }
 [hidden] { display: none !important; }

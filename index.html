@@ -23,8 +23,21 @@
       </div>
     </form>
     <progress id="progress" max="100" aria-label="Loading progress" hidden></progress>
+    <progress id="decrypt-progress" max="100" aria-label="Decrypting progress" hidden></progress>
     <p id="status" role="status" aria-live="polite"></p>
-    <video controls playsinline preload="metadata" controlslist="nodownload" aria-label="Video result" hidden></video>
+    <div id="video-box" hidden>
+      <video playsinline preload="metadata" controlslist="nodownload" aria-label="Decrypted video"></video>
+      <button id="video-cover" type="button" aria-label="Reveal and play the video">?</button>
+    </div>
+    <dialog id="wrong-code" aria-labelledby="wrong-code-message">
+      <p id="wrong-code-message">bro wrong code this will do absolutely NOTHING (pinned comment for hint). Do you still want to waste time?..</p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="yes">Yes</button>
+      </form>
+    </dialog>
+    <audio id="correct-sound" src="./correct.mp3" preload="auto"></audio>
+    <audio id="wrong-sound" src="./wrong.mp3" preload="auto"></audio>
   </main>
 </body>
 </html>
