@@ -39,7 +39,7 @@ jobs:
               if not name or name in (".", "..") or Path(name).name != name:
                   raise SystemExit("Invalid name in the puzzle manifest.")
           for path in (Path("index.html"), Path("app.js"), Path("app.css"), Path("hacker.png"),
-                       manifest, *(manifest.parent / name for name in parts)):
+                       Path("correct.mp3"), Path("wrong.mp3"), manifest, *(manifest.parent / name for name in parts)):
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing upload {path}")
               copyfile(path, site / path)
