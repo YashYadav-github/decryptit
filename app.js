@@ -9,6 +9,7 @@ const player = document.querySelector('video');
 const wrongCode = document.querySelector('#wrong-code');
 const correctSound = document.querySelector('#correct-sound');
 const wrongSound = document.querySelector('#wrong-sound');
+const continueSound = document.querySelector('#continue-sound');
 const submit = form.querySelector('button');
 let playbackUrl;
 
@@ -60,6 +61,8 @@ function playFeedback(sound) {
   sound.currentTime = 0;
   sound.play().catch(() => {});
 }
+
+wrongCode.querySelector('button[value="yes"]').addEventListener('click', () => playFeedback(continueSound));
 
 function confirmWrongCode() {
   status.textContent = '';
