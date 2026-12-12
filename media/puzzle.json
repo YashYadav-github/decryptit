@@ -7,36 +7,28 @@
   },
   "parts": [
     {
-      "file": "reveal-001.bin",
-      "iv": "5ba7aea72746b1f33b31a173"
+      "file": "decoded-part-01.bin",
+      "iv": "e08b01195030394895ca022e"
     },
     {
-      "file": "reveal-002.bin",
-      "iv": "09f470593d485fffde94c59d"
+      "file": "decoded-part-02.bin",
+      "iv": "1187b84e86ebb9402899a494"
     },
     {
-      "file": "reveal-003.bin",
-      "iv": "9681b1f6b130fdafcb5a4a03"
+      "file": "decoded-part-03.bin",
+      "iv": "8531cedf6863ab97d6a9c4bf"
     },
     {
-      "file": "reveal-004.bin",
-      "iv": "6c28d47dbb4a5fc0c6cc5be6"
+      "file": "decoded-part-04.bin",
+      "iv": "c3b6894f392c5bb13a9e1779"
     },
     {
-      "file": "reveal-005.bin",
-      "iv": "55059abbe4c1d51cae8a468c"
+      "file": "decoded-part-05.bin",
+      "iv": "4e76ce4fb7dedad6c2644321"
     },
     {
-      "file": "reveal-006.bin",
-      "iv": "7cc09b8cd3b70367d4903a78"
-    },
-    {
-      "file": "reveal-007.bin",
-      "iv": "726b643020eb7ed9787fbef8"
-    },
-    {
-      "file": "reveal-008.bin",
-      "iv": "28a9fb5c825df7dae4363379"
+      "file": "decoded-part-06.bin",
+      "iv": "d85a81e74d7551671ae77b20"
     }
   ],
   "scrambled": {

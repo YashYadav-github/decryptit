@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          from hashlib import sha256
           from pathlib import Path
           from shutil import copyfile
 
@@ -43,6 +44,12 @@ jobs:
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing upload {path}")
               copyfile(path, site / path)
+          entry = site / "index.html"
+          page = entry.read_text(encoding="utf-8")
+          for filename in ("app.css", "app.js"):
+              version = sha256((site / filename).read_bytes()).hexdigest()[:12]
+              page = page.replace(f'./{filename}"', f'./{filename}?v={version}"')
+          entry.write_text(page, encoding="utf-8")
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
