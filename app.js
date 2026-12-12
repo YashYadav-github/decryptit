@@ -74,19 +74,74 @@ function confirmWrongCode() {
   return answer;
 }
 
+async function readPart(response, size, onBytes) {
+  if (!response.body || !size) {
+    const bytes = await response.arrayBuffer();
+    onBytes(bytes.byteLength);
+    return bytes;
+  }
+
+  const bytes = new Uint8Array(size);
+  const reader = response.body.getReader();
+  let offset = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (offset + value.byteLength > size) {
+        await reader.cancel();
+        throw new Error('A video part has an unexpected size. Try reloading.');
+      }
+      bytes.set(value, offset);
+      offset += value.byteLength;
+      onBytes(value.byteLength);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (offset !== size) throw new Error('A video part did not finish loading. Try again.');
+  return bytes.buffer;
+}
+
+function formatTime(seconds) {
+  return seconds < 60 ? `${seconds}s` : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
+}
+
 async function loadVideo(parts, type, key) {
-  status.textContent = 'Loading video…';
-  progress.value = 0;
   progress.hidden = false;
   window.addEventListener('beforeunload', warnBeforeLeaving);
   const pieces = [];
-  for (const part of parts) {
-    const response = await fetchAsset(`./media/${part.file}`);
-    const bytes = await response.arrayBuffer();
-    pieces.push(key ? await unlock(key, part.iv, bytes) : bytes);
-    progress.value = 100 * pieces.length / parts.length;
+  const total = parts.every(part => part.bytes) ? parts.reduce((sum, part) => sum + part.bytes, 0) : 0;
+  const started = performance.now();
+  let received = 0;
+
+  function updateProgress() {
+    const fraction = Math.min(1, total ? received / total : pieces.length / parts.length);
+    const elapsed = (performance.now() - started) / 1_000;
+    let estimate = 'estimating time…';
+    if (fraction >= 1) {
+      estimate = 'finishing…';
+    } else if (fraction > 0 && elapsed >= 0.5) {
+      estimate = `est. time: ${formatTime(Math.ceil(elapsed * (1 - fraction) / fraction))}`;
+    }
+    progress.value = fraction * 100;
+    const message = `Loading video… ${Math.floor(progress.value)}% (${estimate})`;
+    if (status.textContent !== message) status.textContent = message;
   }
-  return new Blob(pieces, { type });
+
+  updateProgress();
+  const timer = setInterval(updateProgress, 300);
+  try {
+    for (const part of parts) {
+      const response = await fetchAsset(`./media/${part.file}`);
+      const bytes = await readPart(response, part.bytes, count => { received += count; });
+      pieces.push(key ? await unlock(key, part.iv, bytes) : bytes);
+      updateProgress();
+    }
+    return new Blob(pieces, { type });
+  } finally {
+    clearInterval(timer);
+  }
 }
 
 function showVideo(video, covered) {

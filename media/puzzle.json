@@ -8,67 +8,85 @@
   "parts": [
     {
       "file": "decoded-part-01.bin",
-      "iv": "e08b01195030394895ca022e"
+      "iv": "e08b01195030394895ca022e",
+      "bytes": 23068688
     },
     {
       "file": "decoded-part-02.bin",
-      "iv": "1187b84e86ebb9402899a494"
+      "iv": "1187b84e86ebb9402899a494",
+      "bytes": 23068688
     },
     {
       "file": "decoded-part-03.bin",
-      "iv": "8531cedf6863ab97d6a9c4bf"
+      "iv": "8531cedf6863ab97d6a9c4bf",
+      "bytes": 23068688
     },
     {
       "file": "decoded-part-04.bin",
-      "iv": "c3b6894f392c5bb13a9e1779"
+      "iv": "c3b6894f392c5bb13a9e1779",
+      "bytes": 23068688
     },
     {
       "file": "decoded-part-05.bin",
-      "iv": "4e76ce4fb7dedad6c2644321"
+      "iv": "4e76ce4fb7dedad6c2644321",
+      "bytes": 23068688
     },
     {
       "file": "decoded-part-06.bin",
-      "iv": "d85a81e74d7551671ae77b20"
+      "iv": "d85a81e74d7551671ae77b20",
+      "bytes": 19010417
     }
   ],
   "scrambled": {
     "type": "video/mp4",
     "parts": [
       {
-        "file": "scrambled-001.bin"
+        "file": "scrambled-001.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-002.bin"
+        "file": "scrambled-002.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-003.bin"
+        "file": "scrambled-003.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-004.bin"
+        "file": "scrambled-004.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-005.bin"
+        "file": "scrambled-005.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-006.bin"
+        "file": "scrambled-006.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-007.bin"
+        "file": "scrambled-007.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-008.bin"
+        "file": "scrambled-008.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-009.bin"
+        "file": "scrambled-009.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-010.bin"
+        "file": "scrambled-010.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-011.bin"
+        "file": "scrambled-011.bin",
+        "bytes": 5242880
       },
       {
-        "file": "scrambled-012.bin"
+        "file": "scrambled-012.bin",
+        "bytes": 935773
       }
     ]
   }
