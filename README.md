@@ -17,6 +17,15 @@ Open [the local decoder](http://127.0.0.1:8766). On macOS, you can also run `./D
 
 To enable the wrong-code confirmation, set `VIEWER_REVEAL_CODE` in the server environment or put the five digits in a private `.viewer-code` file. Keep that file out of the repository.
 
-## GitHub
+## Publish the page on GitHub Pages
 
-Upload this folder's contents to your repository. GitHub Pages serves static files. A public decoder needs a host that runs the Python backend, yt-dlp and FFmpeg. This package runs on localhost by default for local use. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+1. Put this folder's contents in the root of your repository on `main`, including `.github/workflows/pages.yml`.
+2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**. The **Publish decoder page** workflow publishes `viewer-ui/` as the site. Run it from the Actions tab if it has already run before Pages was enabled.
+3. Deploy the Dockerfile on a host with an HTTPS public URL. Set `VIEWER_PAGES_ORIGIN` to your site's origin, such as `https://yourname.github.io`. Leave off the repository path. Set `VIEWER_REVEAL_CODE` as a private environment variable on the decoder host to enable the wrong-code prompt.
+4. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add `DECODER_API_URL` with the decoder host's HTTPS URL. Run **Publish decoder page** again to connect the page.
+
+The decoder listens on `PORT` (8766 by default) and exposes `/healthz`. The host needs enough disk for temporary frames and must be able to fetch video from YouTube. Decodes currently run one at a time. The hosted decoder keeps up to eight recent jobs in a temporary playback cache and writes logs to standard output. Viewers play the result in the page.
+
+You can set `VIEWER_CHALLENGE_URL` on the decoder if you want the site to accept just your puzzle's YouTube video.
+
+[GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

@@ -1,6 +1,6 @@
 :root { color-scheme: dark; font: 1rem monospace; color: #bfff00; background: #080808; }
 body { margin: 0; }
-#intro { position: fixed; inset: 0; display: grid; place-items: center; background: #444 url('/hacker.png') center / 100% 100% no-repeat; }
+#intro { position: fixed; inset: 0; display: grid; place-items: center; background: #444 url('./hacker.png') center / 100% 100% no-repeat; }
 #open-decoder { padding: .35em 1em; color: #000; background: #bfff00; border: 4px outset #bfff00; font: bold 2rem monospace; }
 main { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
 form { display: grid; gap: .5rem; }

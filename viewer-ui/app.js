@@ -8,7 +8,24 @@ const status = document.querySelector('#status');
 const waitNote = document.querySelector('#wait-note');
 const progress = document.querySelector('#progress');
 const video = document.querySelector('video');
-const storageKey = 'video-decoder-job';
+const configuredApi = document.querySelector('meta[name="decoder-api"]').content;
+const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+const apiOrigin = configuredApi || (local ? location.origin : '');
+const storageKey = configuredApi
+  ? `video-decoder-job:${location.pathname}:${configuredApi}` : 'video-decoder-job';
+
+function apiUrl(path) {
+  return new URL(path, apiOrigin).href;
+}
+
+async function apiRequest(path, options) {
+  try {
+    const response = await fetch(apiUrl(path), options);
+    return [response, await response.json()];
+  } catch {
+    throw new Error('Could not reach the decoder server. Try again in a bit.');
+  }
+}
 
 function readJob() {
   try {
@@ -49,10 +66,9 @@ function showProgress(value) {
 }
 
 async function start(payload) {
-  const response = await fetch('/decode', {
+  const [response, data] = await apiRequest('/decode', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
   });
-  const data = await response.json();
   if (data.confirm_wrong) {
     return window.confirm(data.message) ? start({ ...payload, confirm_wrong: true }) : null;
   }
@@ -62,15 +78,15 @@ async function start(payload) {
 
 async function watch(path) {
   for (;;) {
-    const response = await fetch(path);
-    const job = await response.json();
+    const [response, job] = await apiRequest(path);
     if (!response.ok || job.state === 'error') throw new Error(job.message || 'Decoding failed.');
     status.textContent = job.message;
     showProgress(job.progress);
     if (job.state === 'ready') {
       remember({ path, active: false });
       waitNote.hidden = true;
-      video.src = job.url;
+      if (configuredApi) video.crossOrigin = 'anonymous';
+      video.src = apiUrl(job.url);
       video.hidden = false;
       return;
     }
@@ -91,6 +107,11 @@ if (savedJob?.active) busy(true);
 document.querySelector('#open-decoder').addEventListener('click', async () => {
   intro.hidden = true;
   main.hidden = false;
+  if (!apiOrigin) {
+    button.disabled = true;
+    showError(new Error('The decoder server hasn’t been connected yet.'));
+    return;
+  }
   if (!savedJob) {
     link.focus();
     return;
@@ -109,6 +130,7 @@ document.querySelector('#open-decoder').addEventListener('click', async () => {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (!apiOrigin) return;
   const payload = { url: link.value, code: code.value };
   video.hidden = true;
   video.removeAttribute('src');
