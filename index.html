@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Decoder</title>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="intro">
+    <button id="open-decoder" type="button">decrypt</button>
+  </div>
+  <main hidden>
+    <h1>decrypt the video</h1>
+    <form novalidate>
+      <label for="link">YouTube link</label>
+      <input id="link" type="url" value="https://www.youtube.com/watch?v=PXLZW64vRJs" readonly>
+      <label for="code">Five-digit code</label>
+      <div class="code-row">
+        <input id="code" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off">
+        <button>Decode</button>
+      </div>
+    </form>
+    <progress id="progress" max="100" aria-label="Loading progress" hidden></progress>
+    <p id="status" role="status" aria-live="polite"></p>
+    <video controls playsinline preload="metadata" controlslist="nodownload" aria-label="Video result" hidden></video>
+  </main>
+</body>
+</html>
