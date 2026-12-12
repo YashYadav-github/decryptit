@@ -1,0 +1,83 @@
+{
+  "salt": "8335d6219a41b0b2602e93552bb5437f",
+  "iterations": 300000,
+  "check": {
+    "iv": "294593b492832a67188e2590",
+    "ciphertext": "5d7ce93eedb2ac017fc8ac99ba889679159a8e4d28098e0fdb204136"
+  },
+  "parts": [
+    {
+      "file": "reveal-001.bin",
+      "iv": "5ba7aea72746b1f33b31a173"
+    },
+    {
+      "file": "reveal-002.bin",
+      "iv": "09f470593d485fffde94c59d"
+    },
+    {
+      "file": "reveal-003.bin",
+      "iv": "9681b1f6b130fdafcb5a4a03"
+    },
+    {
+      "file": "reveal-004.bin",
+      "iv": "6c28d47dbb4a5fc0c6cc5be6"
+    },
+    {
+      "file": "reveal-005.bin",
+      "iv": "55059abbe4c1d51cae8a468c"
+    },
+    {
+      "file": "reveal-006.bin",
+      "iv": "7cc09b8cd3b70367d4903a78"
+    },
+    {
+      "file": "reveal-007.bin",
+      "iv": "726b643020eb7ed9787fbef8"
+    },
+    {
+      "file": "reveal-008.bin",
+      "iv": "28a9fb5c825df7dae4363379"
+    }
+  ],
+  "scrambled": {
+    "type": "video/mp4",
+    "parts": [
+      {
+        "file": "scrambled-001.bin"
+      },
+      {
+        "file": "scrambled-002.bin"
+      },
+      {
+        "file": "scrambled-003.bin"
+      },
+      {
+        "file": "scrambled-004.bin"
+      },
+      {
+        "file": "scrambled-005.bin"
+      },
+      {
+        "file": "scrambled-006.bin"
+      },
+      {
+        "file": "scrambled-007.bin"
+      },
+      {
+        "file": "scrambled-008.bin"
+      },
+      {
+        "file": "scrambled-009.bin"
+      },
+      {
+        "file": "scrambled-010.bin"
+      },
+      {
+        "file": "scrambled-011.bin"
+      },
+      {
+        "file": "scrambled-012.bin"
+      }
+    ]
+  }
+}
