@@ -1,0 +1,70 @@
+name: Test YouTube source
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_url:
+        description: YouTube video link
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install media tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          python -m pip install -r requirements.txt
+      - name: Download and inspect the source
+        env:
+          YOUTUBE_URL: ${{ inputs.youtube_url }}
+        run: |
+          python -u -B - <<'PY'
+          import os
+          from pathlib import Path
+          import tempfile
+
+          from frame_shuffle import FPS, find_marker
+          from media_io import frame_rate, probe
+          from viewer_web import fetch_youtube, youtube_url
+
+          try:
+              url = youtube_url(os.environ["YOUTUBE_URL"])
+              print("Fetching the source with the viewer's downloader.")
+              with tempfile.TemporaryDirectory(prefix="youtube-check-") as directory:
+                  source = fetch_youtube(url, Path(directory))
+                  video, audio = probe(source)
+                  if video is None or audio is None:
+                      raise ValueError("The downloaded source needs both video and audio.")
+
+                  rate = frame_rate(video)
+                  print(f"Downloaded {source.stat().st_size:,} bytes.")
+                  print(f"Video {video['width']}×{video['height']} at {float(rate):g} fps ({video['codec_name']}).")
+                  print(f"Audio {audio['codec_name']}.")
+                  carrier, _ = find_marker(source, video)
+                  if carrier is None:
+                      print("No frame-shuffle marker found. Source delivery passed.")
+                  elif rate < FPS - 1:
+                      raise ValueError(f"The frame-shuffle marker was found, but the source needs {FPS} fps.")
+                  else:
+                      print(f"Frame-shuffle marker passed. It describes {carrier.frames:,} original frames.")
+          except (OSError, RuntimeError, ValueError) as exc:
+              raise SystemExit(str(exc)) from exc
+          PY
