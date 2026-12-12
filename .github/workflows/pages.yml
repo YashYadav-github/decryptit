@@ -1,0 +1,53 @@
+name: Publish decoder page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: decoder-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Connect the page to the decoder
+        env:
+          DECODER_API_URL: ${{ vars.DECODER_API_URL }}
+        run: |
+          python3 - <<'PY'
+          from html import escape
+          import os
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          endpoint = os.environ["DECODER_API_URL"].strip().rstrip("/")
+          if endpoint:
+              parsed = urlsplit(endpoint)
+              if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                      or parsed.path or parsed.query or parsed.fragment):
+                  raise SystemExit("DECODER_API_URL must be the decoder server's HTTPS origin.")
+              if any(char.isspace() for char in endpoint):
+                  raise SystemExit("DECODER_API_URL must not contain spaces.")
+          index = Path("viewer-ui/index.html")
+          source = index.read_text(encoding="utf-8")
+          index.write_text(source.replace('name="decoder-api" content=""',
+                                          f'name="decoder-api" content="{escape(endpoint)}"'), encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: viewer-ui
+      - uses: actions/deploy-pages@v4
+        id: deployment
